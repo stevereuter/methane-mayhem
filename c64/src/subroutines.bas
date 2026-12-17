@@ -64,6 +64,7 @@ playerMoveHandlerSub:
     @currentPlayerPosition = @drawTo
     @currentSprite = 1
     gosub setSpritePositionByTileSub
+    gosub moveClickSound
 
     boardSelectorHandlerDone:
 return
@@ -99,6 +100,7 @@ placeItemHandlerSub:
 
     # pipe handler
     placePipeHandler:
+        gosub placePipeSound
         gosub writeGameBoardTileSub
         @gameBoard(@drawTo) = @selectedItem
         @gameStats%(1) = @gameStats%(1) + 1
@@ -119,12 +121,12 @@ placeItemHandlerSub:
         # fire and explotions
         if (@previousItem and @cow) = @cow then placeItemHandlerSkip
         if (@selectedItem and @burning) = @burning then if (@previousItem and @tree) = @tree then gosub addFireToBoardSub : goto removeGameBoardItemDone
-        if (@selectedItem and @explosion) = @explosion then if (@previousItem and @rock) = @rock then gosub addExplosionToBoardSub : goto removeGameBoardItemDone
+        if (@selectedItem and @explosion) = @explosion then if (@previousItem and @rock) = @rock then gosub dynamiteSound : gosub addExplosionToBoardSub : goto removeGameBoardItemDone
         @animationColor = 1
         # destroy item handler
         if (@selectedItem and @destroy) <> @destroy then placeItemHandlerSkip
-        if (@previousItem and @selectedItem and @tree) = @tree then gosub removeGameBoardItem : goto removeGameBoardItemDone
-        if (@previousItem and @selectedItem and @rock) = @rock then gosub removeGameBoardItem : goto removeGameBoardItemDone
+        if (@previousItem and @selectedItem and @tree) = @tree then gosub chopTreeSound : gosub removeGameBoardItem : goto removeGameBoardItemDone
+        if (@previousItem and @selectedItem and @rock) = @rock then gosub breakRockSound : gosub removeGameBoardItem : goto removeGameBoardItemDone
         goto placeItemHandlerSkip
 
     # if rotate change
@@ -154,6 +156,7 @@ placeItemHandlerSub:
             @selectedItem = @itemValues(@selectedItemKey)
             @drawTo = @currentPlayerPosition
             @gameBoard(@drawTo) = @selectedItem
+            gosub placePipeSound
             gosub writeGameBoardTileSub
             gosub clearLogSub : print "checking connections...";
             gosub checkPipeConnectionHandlerSub
@@ -265,6 +268,7 @@ addFireToBoardSub:
     gosub boardIndexToCharacterXYSub
     c = 2
     # turn tree red
+    gosub startFireSound
     for a=y to y+2
         if a = y+2 then c = 10
         for b=x to x+2
@@ -348,6 +352,7 @@ alienInvasionHandlerSub:
     # animate bean and show alien cow
         @selectedItemKey = 20
         gosub boardIndexToCharacterXYSub
+        gosub ufoHoverSound
         for i = . to 20
             r = (i / 2 - int(i / 2)) * 2
             poke @spriteReg + @currentSprite, @spriteBeam + r
@@ -357,6 +362,7 @@ alienInvasionHandlerSub:
         next
     # remove ufo and beam
     gosub hideUfoHandlerSub
+    gosub ufoStopSound
 
     if a then @gameState = fn @removeGameState(@gameStateAlienInvasion)
     gosub hideAlertHandlerSub
@@ -374,6 +380,7 @@ ufoAbductionHandlerSub:
     # animate bean and show alien cow
         @selectedItemKey = 20
         gosub boardIndexToCharacterXYSub
+        gosub showUfoHandlerSub
         for i = . to 20
             r = (i / 2 - int(i / 2)) * 2
             poke @spriteReg + @currentSprite, @spriteBeam + r
@@ -383,6 +390,7 @@ ufoAbductionHandlerSub:
         next
     # remove ufo and beam
     gosub hideUfoHandlerSub
+    gosub ufoStopSound
     @ufoTarget = -1
     @gameState = fn @removeGameState(@gameStateUfoAbduction)
     @gameState = fn @addGameState(@gameStateAlienInvasion)
@@ -426,6 +434,7 @@ meteorStrikeHandlerSub:
 
     # preform explotion
     @isMeteor = -1
+    gosub dynamiteSound
     gosub addExplosionToBoardSub
     # add rock
     @drawTo = @currentPlayerPosition
@@ -445,6 +454,7 @@ leakExplosionHandlerSub:
     gosub showWarningSub
     # run the remove sub
     @isMeteor = 0 : a = @currentPlayerPosition : @currentPlayerPosition = @pipeExit
+    gosub dynamiteSound
     gosub addExplosionToBoardSub
     # remove sprite
     @currentSprite = 6
@@ -520,6 +530,7 @@ growTreeHandlerSub:
     if r then c = 2 : b = 21
     @selectedItemKey = b
     gosub setSpritePositionByTileSub
+    gosub treeStartSound
     # set first frame
     poke @spriteReg + @currentSprite, @spriteTreeGrow
     # set color
@@ -527,14 +538,17 @@ growTreeHandlerSub:
     # enable
     poke @spritesEnabled, peek(@spritesEnabled) or (2 ^ @currentSprite)
     # pause
-    for c = . to 100 : next
+    for c = . to 50 : next
+    c = 1 : gosub treeGrowSound
     # show second frame
     poke @spriteReg + @currentSprite, @spriteTreeGrow + 1
     # pause
-    for c = . to 100 : next
+    for c = . to 50 : next
+    c = 2 : gosub treeGrowSound
     gosub writeGameBoardTileSub
     # disable
     poke @spritesEnabled, peek(@spritesEnabled) and not (2 ^ @currentSprite)
+    gosub treeEndSound
 return
 
 # ---------------------> shared subs
@@ -607,13 +621,16 @@ moveCowSub:
 
         # animate
         @diffX = (@animateToX - @animationX) / 4 : @diffY = (@animateToY - @animationY) / 4
+        gosub cowMooStartSound
         for c = . to 3
             @animationX = @animationX + @diffX : @animationY = @animationY + @diffY
             x = @animationX : y = @animationY
             gosub updatePositionForSprite
             gosub setSpriteRightPositionSub
             gosub updateSpritePositionSub
+            gosub cowMooSound
         next
+        gosub cowMooEndSound
 
         @selectedItemKey = @nextKey
         gosub writeGameBoardTileSub

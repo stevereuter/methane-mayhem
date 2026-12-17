@@ -69,6 +69,9 @@ let c = .
 let @ufoTarget = -1
 let @toolCount = .
 let @borderColor = 53280
+let @voice1 = 54272
+let @voice2 = 54279
+let @voice3 = 54286
 
 # game states
 let @level = 1

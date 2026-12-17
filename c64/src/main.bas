@@ -7,6 +7,8 @@
     poke 53281, 13
 # brown border
     poke @borderColor, 9
+# set volume to max
+    poke 54296, 15
 
 goto start
 # putting this up top so that the main loop is closest to the subroutines
@@ -46,3 +48,4 @@ goto gameOver
 end
 
 #include "subroutines.bas"
+#include "sound.bas"
