@@ -44,7 +44,7 @@ ufoHoverSound:
     # Triangle (16), Gate off so it stays silent
     poke @voice3 + 4, 16     
 
-    # carrier: Voice 1 at 2500
+    # carrier: Voice 1 at 2500 (9 * 256 + 196 = 2500)
     poke @voice1 + 1, 9
     poke @voice1, 196
     # Attack = 2, Decay = 0
@@ -87,7 +87,7 @@ cowMooStartSound:
 return
 
 cowMooSound:
-    poke @voice2 + 1, 3 + c
+    poke @voice2 + 1, 3 + a
 return
 
 cowMooEndSound:
@@ -162,7 +162,7 @@ return
 treeStartSound:
     # clear gate so envelope resets
     poke @voice1 + 4, 0
-    # start pitch 6560 (high byte 25, low byte 160)
+    # start pitch 6560
     poke @voice1 + 1, 25
     poke @voice1, 160
     # Attack = 0, Decay = 0
@@ -174,10 +174,88 @@ treeStartSound:
 return
 
 treeGrowSound:
-    poke @voice1 + 1, 25 + c
+    poke @voice1 + 1, 25 + a
 return
 
 treeEndSound:
     # keep triangle open to prevent the fast stop
     poke @voice1 + 4, 16
+return
+
+warningStartSound:
+    # clear gate so envelope resets
+    poke @voice1 + 4, 0
+    poke @voice2 + 4, 0
+
+    # start pitch 4512
+    poke @voice1 + 1, 17
+    poke @voice1, 160
+    # harsh mid-range buzz 3288
+    poke @voice2 + 1, 12
+    poke @voice2, 216
+
+    # Attack = 0, Decay = 6
+    poke @voice1 + 5, 6 
+    poke @voice2 + 5, 6
+    # Sustain = 10, Release = 8
+    poke @voice1 + 6, 168  
+    poke @voice2 + 6, 168
+
+    # Sawtooth (32) + Gate (1) = 33
+    poke @voice1 + 4, 33
+    # Triangle (16) + Gate (1) = 17
+    poke @voice2 + 4, 17
+return
+
+warningEndSound:
+    poke @voice1 + 4, 32
+    poke @voice2 + 4, 32
+return
+
+levelCompleteSound:
+    # clear gates so envelopes reset
+    poke @voice1 + 4, 0
+    poke @voice2 + 4, 0
+
+    # Voice 1: root C5 ~8500
+    poke @voice1 + 1, 33
+    poke @voice1, 52
+    # Voice 2: pitch value 11724
+    poke @voice2 + 1, 45
+    poke @voice2, 204
+    # Attack = 0, Decay = 10
+    poke @voice1 + 5, 10
+    # Attack = 0, Decay = 11
+    poke @voice2 + 5, 11
+    # Sustain = 0, Release = 0
+    poke @voice1 + 6, 0
+    # Sustain = 0, Release = 0
+    poke @voice2 + 6, 0
+
+    # Triangle (16) + Gate (1) = 17
+    poke @voice1 + 4, 17
+    # Sawtooth (32) + Gate (1) = 33
+    poke @voice2 + 4, 33
+return
+
+failureSound:
+    # clear gate so envelope resets
+    poke @voice2 + 4, 0
+
+    # very low rumble pitch 644
+    poke @voice2 + 1, 2
+    poke @voice2, 132
+
+    # low-pass filter for a dark, heavy tone
+    poke 54293, 0
+    poke 54294, 20
+    poke 54295, 2
+    poke 54296, 31
+
+    # Attack = 4 (heavy swell), Decay = 12
+    poke @voice2 + 5, 76
+    # Sustain = 0, Release = 0
+    poke @voice2 + 6, 0
+    # Sawtooth (32) + Gate (1) = 33
+    poke @voice2 + 4, 33
 return

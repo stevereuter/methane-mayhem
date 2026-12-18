@@ -9,8 +9,8 @@ y = 20 : gosub locateCursorSub : print "{20 197}"
 x = 16 : y = 5 : gosub locateCursorSub : print "level "; @level
 
 x = 12 : y = 7 : gosub locateCursorSub
-if not fn @checkGameState(@gameStateComplete) then print "failed{9 32}{red}0"
-if fn @checkGameState(@gameStateComplete) then print "{blk}complete{4 32}{grn}1000"
+if not fn @checkGameState(@gameStateComplete) then print "failed{9 32}{red}0" : gosub failureSound
+if fn @checkGameState(@gameStateComplete) then print "{blk}complete{4 32}{grn}1000" : gosub levelCompleteSound
 
 # get board stats
 for i = . to 56

@@ -28,7 +28,7 @@ return
 # item selector handler
 playerSelectItemHandlerSub:
     # selecting a tool to use
-    if @directionLeft then @isSidebar = . : goto playerSelectItemHandlerEnd
+    if @directionLeft then @isSidebar = . : gosub moveClickSound : goto playerSelectItemHandlerEnd
 
     c = @selectedSidebarIndex
     if @directionUp then c = c - 1
@@ -42,6 +42,7 @@ playerSelectItemHandlerSub:
     gosub setToolSelectorPositionSub
     # update the play sprite here
     gosub setSelectorFrameSub
+    gosub placePipeSound
     playerSelectItemHandlerEnd:
 return
 
@@ -51,7 +52,7 @@ playerMoveHandlerSub:
     # direction
     @drawTo = @currentPlayerPosition
     c = fn @getColumn(@drawTo)
-    if c = 7 then if @directionRight then @isSidebar = -1 : goto boardSelectorHandlerDone
+    if c = 7 then if @directionRight then @isSidebar = -1 : gosub placePipeSound : goto boardSelectorHandlerDone
     if @directionUp then @drawTo = @drawTo - 8
     if @directionDown then @drawTo = @drawTo + 8
     if c > 0 then if @directionLeft then @drawTo = @drawTo - 1
@@ -784,8 +785,10 @@ return
 showWarningSub:
     for i = . to 1
         poke @borderColor, 2
+        gosub warningStartSound
         for r = . to 200 : next
         poke @borderColor, 11
+        gosub warningEndSound
         for r = . to 200 : next
     next
 return
