@@ -852,6 +852,7 @@ drawBoardItemsSub:
         if c = @rock then @selectedItemKey = 9 : @gameStats%(4) = @gameStats%(4) + 1 : goto drawBoardItemSkip
 
         drawBoardItemSkip:
+        gosub breakRockSound
         gosub writeGameBoardTileSub
         drawBoardItemEnd:
     next
@@ -866,6 +867,7 @@ replenishToolsSub:
         if @level > 2 then if @selectedItemKey = 12 then @selectedItemKey = 18
         if @level > 3 then if @selectedItemKey = 11 then @selectedItemKey = 19
         @gameSidebar(@selectedSidebarIndex) = @selectedItemKey
+        gosub moveClickSound
         gosub locateItemSub : print @itemTiles$(@selectedItemKey)
     next
     @toolCount = 3
@@ -959,12 +961,17 @@ return
 
 initializeTimerSub:
     # fill the timer
-    @timer = 0
+    @timer = .
+    c = .
     x = 2
+    gosub treeStartSound
     for y = 17 to 2 step -1
+        gosub treeGrowSound
         gosub locateCursorSub : print "{rvon}{grn}   {rvof}"
         @timer = @timer + 1
+        c = c + 1
     next
+    gosub treeEndSound
 return
 
 drawScoreSub:
