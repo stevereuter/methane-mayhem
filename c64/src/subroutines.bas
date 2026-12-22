@@ -305,7 +305,7 @@ randomGameEventsHandlerSub:
             @drawTo = i
             # remove burning trees
             @animationColor = 0
-            if (@previousItem and @destroy) = @destroy then gosub removeGameBoardItem : goto treeEventHandlerEnd
+            if (@previousItem and @destroy) = @destroy then gosub treeRemoveSound : gosub removeGameBoardItem : goto treeEventHandlerEnd
             # grow trees
             if (@previousItem and @growing) = @growing then gosub growTreeHandlerSub
             # update burning trees to be destroyed
@@ -334,6 +334,7 @@ treeSpawnHandlerSub:
 
     @selectedItemKey = 17
     gosub writeGameBoardTileSub
+    gosub placePipeSound
 
     treeSpawnHandlerEnd:
 return
@@ -424,13 +425,16 @@ meteorStrikeHandlerSub:
     # animation
         @diffX = 4
         poke @spritesEnabled, peek(@spritesEnabled) or (2 ^ @currentSprite)
+        gosub meteorFallingSound
         for c = . to 5
             poke @spriteReg, @spriteMeteor + (c / 2 - int(c / 2)) * 2
             @animationX = @animationX - @diffX : @animationY = @animationY + @diffX
             x = @animationX : y = @animationY
             gosub setSpriteRightPositionSub
             gosub updateSpritePositionSub
+            gosub meteorUpdateSound
         next
+        gosub meteorEndSound
 
 
     # preform explotion

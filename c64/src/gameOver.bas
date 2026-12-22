@@ -27,7 +27,7 @@ a = (@gameStats%(5) - @gameStats%(1)) * 20
 c = c + a
 y = 8 : gosub locateCursorSub : print "{blk}waste";
 if a < 0 then print "{red}";
-if a >= 0 then print "{grn}";
+if a >= 0 then print "{grn}"; : gosub levelCompleteSound
 x = 28 - len(str$(a)) : gosub locateCursorSub : print a
 
 # bonuses
@@ -37,15 +37,15 @@ if @gameStats%(4) < 1 then c = c + 100
 
 x = 12 : y = 9 : gosub locateCursorSub : print "{blk}tree hugger"
 if @gameStats%(3) > 0 then x = 27 : gosub locateCursorSub : print "{red}0"
-if @gameStats%(3) < 1 then x = 26 : gosub locateCursorSub : print "{grn}50"
+if @gameStats%(3) < 1 then x = 26 : gosub locateCursorSub : print "{grn}50" : gosub levelCompleteSound
 
 x = 12 : y = 10 : gosub locateCursorSub : print "{blk}pet rocks"
 if @gameStats%(4) > 0 then x = 27 : gosub locateCursorSub : print "{red}0"
-if @gameStats%(4) < 1 then x = 25 : gosub locateCursorSub : print "{grn}100"
+if @gameStats%(4) < 1 then x = 25 : gosub locateCursorSub : print "{grn}100" : gosub levelCompleteSound
 
 x = 12 : y = 11 : gosub locateCursorSub : print "{blk}animal lover"
 if @gameStats%(2) > 0 then x = 27 : gosub locateCursorSub : print "{red}0"
-if @gameStats%(2) < 1 then x = 25 : gosub locateCursorSub : print "{grn}250"
+if @gameStats%(2) < 1 then x = 25 : gosub locateCursorSub : print "{grn}250" : gosub levelCompleteSound
 
 # timer
 b = @timer * 20
@@ -53,7 +53,7 @@ if @timer >= 0 then b = 500 + @timer * 100
 c = c + b
 x = 12 : y = 12 : gosub locateCursorSub : print "{blk}clean air"
 if b < 0 then x = 27 : gosub locateCursorSub : print "{red}";
-if b >= 0 then x = 24 : gosub locateCursorSub : print "{grn}";
+if b >= 0 then x = 24 : gosub locateCursorSub : print "{grn}"; : gosub levelCompleteSound
 x = 28 - len(str$(b)) : gosub locateCursorSub : print b
 
 # totals

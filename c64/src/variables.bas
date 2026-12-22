@@ -72,6 +72,7 @@ let @borderColor = 53280
 let @voice1 = 54272
 let @voice2 = 54279
 let @voice3 = 54286
+let @soundOptions = 54293
 
 # game states
 let @level = 1

@@ -70,13 +70,13 @@ cowMooStartSound:
     poke @voice2, 176
 
     # filter cutoff: 11-bit value split into low (54293) and high (54294)
-    poke 54293, 0
+    poke @soundOptions, 0
     # cutoff high byte = 25
-    poke 54294, 25
+    poke @soundOptions + 1, 25
     # route Voice 2 to filter (resonance = 0)
-    poke 54295, 2
+    poke @soundOptions + 2, 2
     # Low-Pass (16) + Master Volume (15) = 31
-    poke 54296, 31
+    poke @soundOptions + 3, 31
 
     # Attack = 10, Decay = 9
     poke @voice2 + 5, 169
@@ -87,7 +87,7 @@ cowMooStartSound:
 return
 
 cowMooSound:
-    poke @voice2 + 1, 3 + a
+    poke @voice2 + 1, 3 + c
 return
 
 cowMooEndSound:
@@ -109,6 +109,31 @@ dynamiteSound:
     poke @voice3 + 6, 0
     # Noise
     poke @voice3 + 4, 129
+return
+
+meteorFallingSound:
+    # clear gate so envelope resets
+    poke @voice1 + 4, 0
+
+    # bell-like pitch 10500
+    poke @voice1 + 1, 41
+    poke @voice1, 4
+
+    # Attack = 0, Decay = 0
+    poke @voice1 + 5, 0  
+    # Sustain = 10, Release = 8
+    poke @voice1 + 6, 168  
+    # Triangle
+    poke @voice1 + 4, 17
+return
+
+meteorUpdateSound:
+    poke @voice1 + 1, 41 - c
+return
+
+meteorEndSound:
+    # keep triangle open to prevent the fast stop
+    poke @voice1 + 4, 16
 return
 
 breakRockSound:
@@ -174,12 +199,28 @@ treeStartSound:
 return
 
 treeGrowSound:
-    poke @voice1 + 1, 25 + a
+    poke @voice1 + 1, 25 + c
 return
 
 treeEndSound:
     # keep triangle open to prevent the fast stop
     poke @voice1 + 4, 16
+return
+
+treeRemoveSound:
+    # clear gate so envelope resets
+    poke @voice3 + 4, 0
+
+    # very low frequency for deep explosion rumble 700
+    poke @voice3 + 1, 1
+    poke @voice3, 100
+
+    # Attack = 0, Decay = 11
+    poke @voice3 + 5, 38
+    # Sustain = 0, Release = 0
+    poke @voice3 + 6, 0
+    # Noise
+    poke @voice3 + 4, 129
 return
 
 warningStartSound:
@@ -247,10 +288,10 @@ failureSound:
     poke @voice2, 132
 
     # low-pass filter for a dark, heavy tone
-    poke 54293, 0
-    poke 54294, 20
-    poke 54295, 2
-    poke 54296, 31
+    poke @soundOptions, 0
+    poke @soundOptions + 1, 20
+    poke @soundOptions + 2, 2
+    poke @soundOptions + 3, 31
 
     # Attack = 4 (heavy swell), Decay = 12
     poke @voice2 + 5, 76
