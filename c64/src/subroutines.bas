@@ -122,7 +122,7 @@ placeItemHandlerSub:
         # fire and explotions
         if (@previousItem and @cow) = @cow then placeItemHandlerSkip
         if (@selectedItem and @burning) = @burning then if (@previousItem and @tree) = @tree then gosub addFireToBoardSub : goto removeGameBoardItemDone
-        if (@selectedItem and @explosion) = @explosion then if (@previousItem and @rock) = @rock then gosub dynamiteSound : gosub addExplosionToBoardSub : goto removeGameBoardItemDone
+        if (@selectedItem and @explosion) = @explosion then if (@previousItem and @rock) = @rock then gosub addExplosionToBoardSub : goto removeGameBoardItemDone
         @animationColor = 1
         # destroy item handler
         if (@selectedItem and @destroy) <> @destroy then placeItemHandlerSkip
@@ -382,7 +382,7 @@ ufoAbductionHandlerSub:
     # animate bean and show alien cow
         @selectedItemKey = 20
         gosub boardIndexToCharacterXYSub
-        gosub showUfoHandlerSub
+        gosub ufoHoverSound
         for i = . to 20
             r = (i / 2 - int(i / 2)) * 2
             poke @spriteReg + @currentSprite, @spriteBeam + r
@@ -439,7 +439,6 @@ meteorStrikeHandlerSub:
 
     # preform explotion
     @isMeteor = -1
-    gosub dynamiteSound
     gosub addExplosionToBoardSub
     # add rock
     @drawTo = @currentPlayerPosition
@@ -459,7 +458,6 @@ leakExplosionHandlerSub:
     gosub showWarningSub
     # run the remove sub
     @isMeteor = 0 : a = @currentPlayerPosition : @currentPlayerPosition = @pipeExit
-    gosub dynamiteSound
     gosub addExplosionToBoardSub
     # remove sprite
     @currentSprite = 6
@@ -744,6 +742,7 @@ removeGameBoardItem:
         poke @spriteColor + @currentSprite, @animationColor
         gosub setSpritePositionByTileSub
         poke @spriteReg + @currentSprite, @spritePoof
+        if @animationColor = 2 then gosub dynamiteSound
         poke @spritesEnabled, peek(@spritesEnabled) or (2 ^ @currentSprite)
         for c = . to 100 : next
         poke @spriteReg + @currentSprite, @spritePoof + 1
