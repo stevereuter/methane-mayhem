@@ -179,7 +179,7 @@ placeItemHandlerSub:
     
     placeItemHandlerDone:
 
-    if fn @checkGameState(@gameStateOver) then placeItemHandlerSkip
+    if @timer = -16 then jumpToTimerHandler
 
     # random cow movement
     gosub randomGameEventsHandlerSub
@@ -201,6 +201,7 @@ placeItemHandlerSub:
 
     gosub catastrophicEventHandlerSub
 
+    jumpToTimerHandler:
     gosub updateTimerHandlerSub
 
     placeItemHandlerSkip:
