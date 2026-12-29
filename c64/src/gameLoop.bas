@@ -8,8 +8,8 @@
 poke @spriteRegX + 2, 88
 # y position
 poke @spriteRegY + 2, 66
-# use right side for sprite 1
-poke @spriteScreenRight, peek(@spriteScreenRight) or 4
+# clear the high X bit for board selector 1 and set it for sidebar selector 2
+poke @spriteScreenRight, (peek(@spriteScreenRight) and 253) or 4
 poke @spriteRegX + 4, 48
 poke @spriteRegY + 4, 98
 poke @selectorSpriteColor, 1
